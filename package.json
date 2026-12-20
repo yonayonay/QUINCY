@@ -1,0 +1,48 @@
+{
+  "name": "quincy-privacy",
+  "version": "0.1.0-beta.0",
+  "description": "Check the privacy signals a website exposes before you sign up.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "qc": "dist/privacy.js"
+  },
+  "files": [
+    "dist/privacy.js",
+    "dist/privacy-report.js",
+    "dist/compliance/*.js",
+    "dist/core/*.js",
+    "dist/regulations/*.js",
+    "docs/regulations/*/README.md",
+    "dist/jurisdiction.js",
+    "dist/policy.js",
+    "dist/terms.js",
+    "dist/linked-page.js",
+    "dist/signup.js",
+    "dist/signup-comparison.js",
+    "dist/site-source.js"
+  ],
+  "engines": {
+    "node": "^22.18.0 || >=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.cli.json",
+    "prepack": "npm run build",
+    "privacy": "node src/privacy.ts",
+    "metadata": "node src/metadata.ts",
+    "inspect": "node src/inspect.ts",
+    "test": "node --test test/*.test.ts",
+    "test:browser": "node --test test/browser/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.4",
+    "exifr": "7.1.3",
+    "jpeg-js": "0.4.4",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "playwright-core": "1.65.0",
+    "tldts": "7.4.18"
+  }
+}
